@@ -8,8 +8,6 @@ for element in input
     counts[element] += 1
 end
 
-top_three = sort(collect(counts), by=last, rev=true)[1:3]
-println(prod(x -> x[1], top_three))
-
-bottom_three = sort(collect(counts), by=last, rev=false)[1:3]
-println(prod(x -> x[1], bottom_three))
+sorted_pairs = sort(collect(counts), by=last, rev=true)
+println("Highest: ", prod(x -> x[1], sorted_pairs[1:3]))
+println("Lowest:  ", prod(x -> x[1], sorted_pairs[end-2:end]))
